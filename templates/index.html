@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Application Funnel</title>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
+</head>
+
+
+
+<body>
+
+
+<h1>
+Application Funnel Dashboard
+</h1>
+
+
+
+<a href="/add">
+Add New Application
+</a>
+
+
+
+<br><br>
+
+
+
+<canvas id="chart"></canvas>
+
+
+
+<script>
+
+
+const labels = {{ statuses | tojson }};
+
+const values = {{ counts | tojson }};
+
+
+
+const ctx = document.getElementById("chart");
+
+
+
+new Chart(ctx, {
+
+
+    type: "bar",
+
+
+    data: {
+
+
+        labels: labels,
+
+
+        datasets: [{
+
+            label: "Number of Candidates",
+
+            data: values
+
+
+        }]
+
+    },
+
+
+    options: {
+
+
+        responsive: true,
+
+
+        scales: {
+
+
+            y: {
+
+
+                beginAtZero: true
+
+
+            }
+
+
+        }
+
+
+    }
+
+
+});
+
+
+
+</script>
+
+
+
+</body>
+
+
+</html>
